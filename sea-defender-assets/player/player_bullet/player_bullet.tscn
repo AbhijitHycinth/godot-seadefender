@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://dbmc0o0h02b38"]
+
+[ext_resource type="Texture2D" uid="uid://dq4gcnr51lr3l" path="res://sea-defender-assets/player/player_bullet/player_bullet.png" id="1_tk27i"]
+[ext_resource type="Script" uid="uid://ctkgss32h7tgq" path="res://sea-defender-assets/player/player_bullet/player_bullet.gd" id="2_tk27i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk27i"]
+atlas = ExtResource("1_tk27i")
+region = Rect2(0, 0, 18, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwbjn"]
+atlas = ExtResource("1_tk27i")
+region = Rect2(18, 0, 18, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0x0xp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tk27i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwbjn")
+}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="player_bullet" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_0x0xp")
+autoplay = "default"
+frame = 1
+frame_progress = 1.0
+script = ExtResource("2_tk27i")
+
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

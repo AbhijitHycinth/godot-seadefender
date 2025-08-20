@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://da28vbvv78gk7"]
+
+[ext_resource type="Texture2D" uid="uid://gpu3sqxkvd7i" path="res://sea-defender-assets/player/player.png" id="1_2rsqr"]
+[ext_resource type="Script" uid="uid://brf2kcqutm3nk" path="res://sea-defender-assets/player/player.gd" id="2_li77o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_li77o"]
+atlas = ExtResource("1_2rsqr")
+region = Rect2(0, 0, 24, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yevpf"]
+atlas = ExtResource("1_2rsqr")
+region = Rect2(24, 0, 24, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rsp4"]
+atlas = ExtResource("1_2rsqr")
+region = Rect2(48, 0, 24, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7386"]
+atlas = ExtResource("1_2rsqr")
+region = Rect2(72, 0, 24, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_avhih"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_li77o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yevpf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rsp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7386")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="Player" type="AnimatedSprite2D"]
+position = Vector2(123, 72)
+sprite_frames = SubResource("SpriteFrames_avhih")
+autoplay = "default"
+script = ExtResource("2_li77o")
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]

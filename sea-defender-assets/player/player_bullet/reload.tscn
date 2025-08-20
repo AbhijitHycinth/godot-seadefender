@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxvdbjvhdms5e"]
+
+[ext_resource type="PackedScene" uid="uid://da28vbvv78gk7" path="res://sea-defender-assets/player/player.tscn" id="1_nmq74"]
+
+[node name="reload_timer" type="Timer"]
+
+[node name="Player" parent="." instance=ExtResource("1_nmq74")]
+
+[connection signal="timeout" from="." to="Player" method="_on_reload_timeout"]
